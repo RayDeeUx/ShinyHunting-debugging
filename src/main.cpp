@@ -241,7 +241,7 @@ class $modify(HookedPlayLayer, PlayLayer) {
 			? static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 8192.f
 			: RAND_MAX;
 		m_fields->m_shinyAttempt = shinyPull < m_fields->m_odds;
-		m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
+		// m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
 		m_fields->m_debugShinyLabel->setText(fmt::format("Shiny: {}\n{}\n{} in 8192", m_fields->m_shinyAttempt, shinyPull, m_fields->m_odds));
 		m_fields->m_shinyEffect->setVisible(m_fields->m_shinyAttempt);
 
@@ -311,7 +311,8 @@ class $modify(HookedPauseLayer, PauseLayer) {
 		auto playLayer = static_cast<HookedPlayLayer*>(PlayLayer::get());
 		playLayer->checkLegalAttempt();
 
-		if (!Mod::get()->getSavedValue<bool>("show-odds")) return;
+		if (!Mod::get()->getSettingValue<bool>("show-odds")) return;
+
 		Label* shinyOdds = Label::create(playLayer->m_fields->m_legalAttempt 
 			? fmt::format("1 in {:.0f} Shiny Odds", 8192 / playLayer->m_fields->m_odds)
 			: "Shinies Disabled",
