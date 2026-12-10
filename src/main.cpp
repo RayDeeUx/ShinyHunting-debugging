@@ -269,9 +269,7 @@ class $modify(HookedPlayLayer, PlayLayer) {
 			CCSprite* levelCompleteSprite = typeinfo_cast<CCSprite*>(child);
 			if (levelCompleteSprite != nullptr) {
 				
-				auto shinySprite = CCSprite::create("shiny_collected.png"_spr);
-				levelCompleteSprite->setTexture(shinySprite->getTexture());
-				levelCompleteSprite->setTextureRect(shinySprite->getTextureRect());
+				levelCompleteSprite->setDisplayFrame(CCSpriteFrameCache::get()->spriteFrameByName("shiny_collected.png"_spr));
 
 			}
 		}
