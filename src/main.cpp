@@ -241,7 +241,7 @@ class $modify(HookedPlayLayer, PlayLayer) {
 			? static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 8192.f
 			: RAND_MAX;
 		m_fields->m_shinyAttempt = shinyPull < m_fields->m_odds;
-		// m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
+		m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
 		m_fields->m_debugShinyLabel->setText(fmt::format("Shiny: {}\n{}\n{} in 8192", m_fields->m_shinyAttempt, shinyPull, m_fields->m_odds));
 		m_fields->m_shinyEffect->setVisible(m_fields->m_shinyAttempt);
 
@@ -263,14 +263,12 @@ class $modify(HookedPlayLayer, PlayLayer) {
 		PlayLayer::showCompleteText();
 
 		if (!m_fields->m_shinyAttempt) return;
-
-		for (CCObject* child : getChildrenExt()) {
-			log::debug("balls 3D");
-			CCSprite* levelCompleteSprite = typeinfo_cast<CCSprite*>(child);
-			if (levelCompleteSprite != nullptr) {
-				
-				levelCompleteSprite->setDisplayFrame(CCSpriteFrameCache::get()->spriteFrameByName("shiny_collected.png"_spr));
-
+		
+		CCSprite* child;
+		for (int i = 0; (child = getChildByType<CCSprite>(i)) != nullptr; i++) {
+			if (isSpriteFrameName(child, "GJ_levelComplete_001.png")) {
+				child->setDisplayFrame(CCSpriteFrameCache::get()->spriteFrameByName("shiny_collected.png"_spr));
+				break;
 			}
 		}
 	}

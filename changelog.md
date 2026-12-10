@@ -1,5 +1,6 @@
 # 1.0.0-alpha.2
 - Fixed Shiny Collected text not showing up on level completion
+- Some Refactors
 
 # 1.0.0-alpha.1
 - Added shinies you can collect with a 1 in 8192 Chance!
