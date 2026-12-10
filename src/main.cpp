@@ -238,11 +238,11 @@ class $modify(HookedPlayLayer, PlayLayer) {
 		if (m_fields->m_odds > 1024.f) m_fields->m_odds = 1024.f;
 		
 		auto shinyPull = m_gameState.m_currentProgress >= 2400 && m_fields->m_legalAttempt
-			? static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 8192.f
+			? static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 1.f
 			: RAND_MAX;
 		m_fields->m_shinyAttempt = shinyPull < m_fields->m_odds;
 		// m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
-		m_fields->m_debugShinyLabel->setText(fmt::format("Shiny: {}\n{}\n{} in 8192", m_fields->m_shinyAttempt, shinyPull, m_fields->m_odds));
+		m_fields->m_debugShinyLabel->setText(fmt::format("Shiny: {}\n{}\n{} in 1", m_fields->m_shinyAttempt, shinyPull, m_fields->m_odds));
 		m_fields->m_shinyEffect->setVisible(m_fields->m_shinyAttempt);
 
 		PlayLayer::resetLevel();
