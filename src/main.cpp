@@ -241,7 +241,7 @@ class $modify(HookedPlayLayer, PlayLayer) {
 			? static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 8192.f
 			: RAND_MAX;
 		m_fields->m_shinyAttempt = shinyPull < m_fields->m_odds;
-		m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
+		// m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
 		m_fields->m_debugShinyLabel->setText(fmt::format("Shiny: {}\n{}\n{} in 8192", m_fields->m_shinyAttempt, shinyPull, m_fields->m_odds));
 		m_fields->m_shinyEffect->setVisible(m_fields->m_shinyAttempt);
 
