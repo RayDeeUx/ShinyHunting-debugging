@@ -13,7 +13,6 @@
 #include <Geode/Enums.hpp>
 #include <Geode/Geode.hpp>
 #include <Geode/binding/GameToolbox.hpp>
-#include <wingdi.h>
 
 using namespace geode::prelude;
 
