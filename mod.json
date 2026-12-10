@@ -8,9 +8,14 @@
 	},
 	"id": "ziegenhainy.shiny-hunting",
 	"name": "Shiny Hunting",
-	"version": "v1.0.0",
+	"version": "v1.0.0-alpha.1",
 	"developer": "Ziegenhainy",
 	"description": "Shiny hunt levels, like in pokemon!",
+	"tags": [
+		"gameplay",
+		"offline",
+		"content"
+	],
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	},
@@ -19,6 +24,26 @@
 			"ShinySheet": [
 				"resources/*.png"
 			]
+		}
+	},
+	"settings": {
+		"disable-particles": {
+			"type": "bool",
+			"name": "Disable particles",
+			"default": false,
+			"description": "Disables the particle effect for shiny attempts"
+		},
+		"disable-tint": {
+			"type": "bool",
+			"name": "Disable Color Tint",
+			"default": false,
+			"description": "Disables the color tint effect for shiny attempts"
+		},
+		"show-odds": {
+			"type": "bool",
+			"name": "Show Shiny Odds in Pause Menu",
+			"default": true,
+			"description": "Shows current shiny odds in the pause menu, which changes based on your current chain"
 		}
 	}
 }
