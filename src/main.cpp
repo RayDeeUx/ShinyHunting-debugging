@@ -4,10 +4,12 @@
 #include "Geode/cocos/particle_nodes/CCParticleSystemQuad.h"
 #include "Geode/cocos/platform/win32/CCGL.h"
 #include "Geode/cocos/sprite_nodes/CCSpriteFrameCache.h"
+#include "Geode/modify/Modify.hpp"
 #include "Geode/platform/windows.hpp"
 #include "Geode/ui/Label.hpp"
 #include "Geode/utils/ColorCode.hpp"
 #include "Geode/utils/SeedValue.hpp"
+#include "Geode/utils/cocos.hpp"
 #include "ccTypes.h"
 #include <Geode/Geode.hpp>
 #include <Geode/binding/GameToolbox.hpp>
@@ -18,32 +20,168 @@ using namespace geode::prelude;
 
 auto shinyCompletions = Mod::get()->getSavedValue<std::unordered_set<int>>("shiny-completions");
 
+const char* mainLevelNormals[] = {
+	"diffIcon_00_btn_001.png",
+	"diffIcon_01_btn_001.png",
+	"diffIcon_02_btn_001.png",
+	"diffIcon_03_btn_001.png",
+	"diffIcon_04_btn_001.png",
+	"diffIcon_05_btn_001.png",
+	"diffIcon_06_btn_001.png",
+	"diffIcon_07_btn_001.png",
+	"diffIcon_08_btn_001.png",
+	"diffIcon_09_btn_001.png",
+	"diffIcon_10_btn_001.png",
+	"diffIcon_auto_btn_001.png",
+};
+const char* levelInfoNormals[] = {
+	"difficulty_00_btn_001.png",
+	"difficulty_01_btn_001.png",
+	"difficulty_02_btn_001.png",
+	"difficulty_03_btn_001.png",
+	"difficulty_04_btn_001.png",
+	"difficulty_05_btn_001.png",
+	"difficulty_06_btn2_001.png",
+	"difficulty_07_btn2_001.png",
+	"difficulty_08_btn2_001.png",
+	"difficulty_09_btn2_001.png",
+	"difficulty_10_btn2_001.png",
+	"difficulty_auto_btn_001.png",
+};
+const char* levelSearchNormals[] = {
+	"difficulty_00_btn_001.png",
+	"difficulty_01_btn_001.png",
+	"difficulty_02_btn_001.png",
+	"difficulty_03_btn_001.png",
+	"difficulty_04_btn_001.png",
+	"difficulty_05_btn_001.png",
+	"difficulty_06_btn_001.png",
+	"difficulty_07_btn_001.png",
+	"difficulty_08_btn_001.png",
+	"difficulty_09_btn_001.png",
+	"difficulty_10_btn_001.png",
+	"difficulty_auto_btn_001.png",
+};
+const char* mainLevelShinies[] = {
+	"shiny_NA_icon.png"_spr,
+	"shiny_easy_icon.png"_spr,
+	"shiny_normal_icon.png"_spr,
+	"shiny_hard_icon.png"_spr,
+	"shiny_harder_icon.png"_spr,
+	"shiny_insane_icon.png"_spr,
+	"shiny_hard_demon_icon.png"_spr,
+	"shiny_easy_demon_icon.png"_spr,
+	"shiny_medium_demon_icon.png"_spr,
+	"shiny_insane_demon_icon.png"_spr,
+	"shiny_extreme_demon_icon.png"_spr,
+	"shiny_auto_icon.png"_spr,
+};
+const char* levelInfoShinies[] = {
+	"shiny_NA.png"_spr,
+	"shiny_easy.png"_spr,
+	"shiny_normal.png"_spr,
+	"shiny_hard.png"_spr,
+	"shiny_harder.png"_spr,
+	"shiny_insane.png"_spr,
+	"shiny_hard_demon.png"_spr,
+	"shiny_easy_demon.png"_spr,
+	"shiny_medium_demon.png"_spr,
+	"shiny_insane_demon.png"_spr,
+	"shiny_extreme_demon.png"_spr,
+	"shiny_auto.png"_spr,
+};
+const char* levelSearchShinies[] = {
+	"shiny_NA.png"_spr,
+	"shiny_easy.png"_spr,
+	"shiny_normal.png"_spr,
+	"shiny_hard.png"_spr,
+	"shiny_harder.png"_spr,
+	"shiny_insane.png"_spr,
+	"shiny_hard_demon_short.png"_spr,
+	"shiny_easy_demon_short.png"_spr,
+	"shiny_medium_demon_short.png"_spr,
+	"shiny_insane_demon_short.png"_spr,
+	"shiny_extreme_demon_short.png"_spr,
+	"shiny_auto.png"_spr,
+};
+
 #include <Geode/modify/LevelPage.hpp>
 class $modify(HookedLevelPage, LevelPage) {
 	void updateDynamicPage(GJGameLevel* level) {
 		LevelPage::updateDynamicPage(level);
 		
 		log::info("{}", level->m_levelID);
-		if (level != nullptr && shinyCompletions.contains(level->m_levelID)) {
+		if (level == nullptr) return;
+		if (shinyCompletions.contains(level->m_levelID)) {
 			m_normalProgressBar->setColor({ 230, 194, 15 }); 
 			m_normalProgressLabel->setFntFile("goldFont.fnt");
 			m_normalProgressLabel->setScale(0.65);
+			for (int i = 0; i < 12; i++) {
+				if (isSpriteFrameName(m_difficultySprite, mainLevelNormals[i])) {
+					m_difficultySprite->setDisplayFrame(CCSpriteFrameCache::get()->spriteFrameByName(mainLevelShinies[i]));
+					break;
+				}
+			}
+		}
+		else {
+			m_normalProgressBar->setColor({ 0, 255, 0 }); 
+			m_normalProgressLabel->setFntFile("bigFont.fnt");
+			m_normalProgressLabel->setScale(0.5);
+		}
+	}
+};
+
+#include <Geode/modify/LevelCell.hpp>
+class $modify(HookedLevelCell, LevelCell) {
+	void loadFromLevel(GJGameLevel* level) {
+		LevelCell::loadFromLevel(level);
+
+		if (shinyCompletions.contains(level->m_levelID)) {
+			auto difficultySprite = static_cast<CCSprite*>(m_mainLayer->getChildByID("difficulty-container")->getChildByID("difficulty-sprite"));
+			if (difficultySprite == nullptr) return;
+			for (int i = 0; i < 12; i++) {
+				if (isSpriteFrameName(difficultySprite, levelSearchNormals[i])) {
+					difficultySprite->setDisplayFrame(CCSpriteFrameCache::get()->spriteFrameByName(levelSearchShinies[i]));
+					break;
+				}
+			}
 		}
 	}
 };
 
 #include <Geode/modify/LevelInfoLayer.hpp>
 class $modify(HookedLevelInfoLayer, LevelInfoLayer) {
-	bool init(GJGameLevel* level, bool challenge) {
-		if (!LevelInfoLayer::init(level, challenge)) return false;
-
+	void shinyCheck(GJGameLevel* level) {
+		
 		if (shinyCompletions.contains(level->m_levelID)) {
-			static_cast<CCSprite*>(getChildByID("normal-mode-bar")->getChildByIndex(0))->setColor({ 230, 194, 15 }); 
+			for (int i = 0; i < 12; i++) {
+				if (m_difficultySprite != nullptr && isSpriteFrameName(m_difficultySprite, levelInfoNormals[i])) {
+					m_difficultySprite->setDisplayFrame(CCSpriteFrameCache::get()->spriteFrameByName(levelInfoShinies[i]));
+					break;
+				}
+			}
+			auto normalModeBar = getChildByID("normal-mode-bar");
+			if (normalModeBar != nullptr)
+				static_cast<CCSprite*>(normalModeBar->getChildByIndex(0))->setColor({ 230, 194, 15 }); 
 			auto normalPercentLabel = static_cast<CCLabelBMFont*>(getChildByID("normal-mode-percentage"));
+			if (normalPercentLabel == nullptr) return;
 			normalPercentLabel->setFntFile("goldFont.fnt");
 			normalPercentLabel->setScale(0.5);
 		}
+	}
+
+	bool init(GJGameLevel* level, bool challenge) {
+		if (!LevelInfoLayer::init(level, challenge)) return false;
+
+		if (level != nullptr) shinyCheck(level);
+		
 		return true;
+	}
+
+	void updateLabelValues() {
+		LevelInfoLayer::updateLabelValues();
+
+		if (m_level != nullptr) shinyCheck(m_level);
 	}
 };
 
