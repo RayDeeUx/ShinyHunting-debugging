@@ -222,7 +222,7 @@ class $modify(HookedPlayLayer, PlayLayer) {
 		shinyTint->setOpacity(255);
 		shinyTint->setBlendFunc(ccBlendFunc(GL_DST_COLOR,GL_ONE_MINUS_SRC_ALPHA));
 		m_fields->m_debugShinyLabel->setAnchorPoint({0.f, 0.f});
-		m_fields->m_debugShinyLabel->setVisible(false); // DEBUG INFO
+		m_fields->m_debugShinyLabel->setVisible(true); // DEBUG INFO
 		this->addChild(m_fields->m_debugShinyLabel);
 		return true;
 	}
@@ -241,7 +241,7 @@ class $modify(HookedPlayLayer, PlayLayer) {
 			? static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 1.f
 			: RAND_MAX;
 		m_fields->m_shinyAttempt = shinyPull < m_fields->m_odds;
-		// m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
+		m_fields->m_shinyAttempt = true; // DEBUG ALWAYS SHINY 
 		m_fields->m_debugShinyLabel->setText(fmt::format("Shiny: {}\n{}\n{} in 1", m_fields->m_shinyAttempt, shinyPull, m_fields->m_odds));
 		m_fields->m_shinyEffect->setVisible(m_fields->m_shinyAttempt);
 
